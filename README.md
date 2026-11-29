@@ -1,70 +1,70 @@
 <p align="center">
-  <img src="docs/assets/icons/git-pull-request.svg" width="64" height="64" alt="Pull Request 审查">
+  <img src="docs/assets/icons/git-pull-request.svg" width="64" height="64" alt="Pull Request Review">
 </p>
 
 <h1 align="center">Evidence Review Bot</h1>
 
 <p align="center">
-  开源 PR 审查引擎<br>
-  <strong>确定性规则 · 可追溯证据 · 审查覆盖率 · 平台无关</strong>
+  Open-source PR review engine<br>
+  <strong>Deterministic rules · Traceable evidence · Review coverage · Platform-agnostic</strong>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="许可证：Apache-2.0"></a>
-  <a href="https://github.com/ACatNight/evidence-review-bot/actions/workflows/quality.yml?query=branch%3Agithub"><img src="https://github.com/ACatNight/evidence-review-bot/actions/workflows/quality.yml/badge.svg?branch=github" alt="GitHub 分支质量检查状态"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
+  <a href="https://github.com/ACatNight/evidence-review-bot/actions/workflows/quality.yml?query=branch%3Agithub"><img src="https://github.com/ACatNight/evidence-review-bot/actions/workflows/quality.yml/badge.svg?branch=github" alt="GitHub branch quality check status"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22.22.2-417E38?style=flat-square&amp;logo=nodedotjs&amp;logoColor=white" alt="Node.js 22.22.2"></a>
   <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript 5.9"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ACatNight/evidence-review-bot/tree/github"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub 仓库"></a>
-  <a href="https://gitee.com/mournic/evidence-review-bot/tree/gitee"><img src="https://img.shields.io/badge/Gitee-C71D23?style=flat-square&amp;logo=gitee&amp;logoColor=white" alt="Gitee 仓库"></a>
+  <a href="https://github.com/ACatNight/evidence-review-bot/tree/github"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub repository"></a>
+  <a href="https://gitee.com/mournic/evidence-review-bot/tree/gitee"><img src="https://img.shields.io/badge/Gitee-C71D23?style=flat-square&amp;logo=gitee&amp;logoColor=white" alt="Gitee repository"></a>
 </p>
 
 <p align="center">
-  <a href="#快速体验">快速体验</a> ·
-  <a href="#本地审查">本地审查</a> ·
-  <a href="#当前能力">当前能力</a> ·
-  <a href="#报告与协议">报告与协议</a> ·
-  <a href="#接入真实-pr">接入指南</a> ·
-  <a href="#开发与验证">本地开发</a> ·
-  <a href="#参与项目">参与项目</a>
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#local-review">Local Review</a> ·
+  <a href="#current-capabilities">Current Capabilities</a> ·
+  <a href="#reports-and-protocol">Reports and Protocol</a> ·
+  <a href="#integrating-with-real-prs">Integration Guide</a> ·
+  <a href="#development-and-verification">Development</a> ·
+  <a href="#contributing">Contributing</a>
 </p>
 
 ---
 
-Evidence Review Bot 接收平台的 PR 事件，读取固定提交的变更快照，执行审查，并将结果发布回代码托管平台。报告会说明**检查了什么、发现了什么、哪些范围没有完成**。项目目前处于可运行的试点阶段，适合进行本地扫描、平台联调和报告格式评估；生产规模的检测效果仍需要更多真实项目验证。
+Evidence Review Bot receives PR events from platforms, reads the change snapshot at a fixed commit, runs review, and publishes the results back to the code hosting platform. Reports state **what was checked, what was found, and which scopes were not completed**. The project is currently in a runnable pilot phase, suitable for local scanning, platform integration testing, and report format evaluation; production-scale detection still needs validation against more real projects.
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/icons/scan-line.svg" width="24" height="24" alt="">
-      <strong>确定性规则</strong><br>
-      从明确的凭据格式规则开始，记录匹配位置与脱敏候选。
+      <strong>Deterministic rules</strong><br>
+      Start with explicit credential format rules, recording match locations and redaction candidates.
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/icons/file-search.svg" width="24" height="24" alt="">
-      <strong>证据与快照</strong><br>
-      结果绑定具体提交，保留规则、代码位置和证据来源。
+      <strong>Evidence and snapshots</strong><br>
+      Results are bound to a specific commit, retaining rules, code locations, and evidence sources.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <img src="docs/assets/icons/chart-no-axes-combined.svg" width="24" height="24" alt="">
-      <strong>审查覆盖率</strong><br>
-      明确展示已检查范围、部分完成原因与未运行的检查。
+      <strong>Review coverage</strong><br>
+      Clearly show checked scope, reasons for partial completion, and checks that did not run.
     </td>
     <td width="50%" valign="top">
       <img src="docs/assets/icons/git-pull-request.svg" width="24" height="24" alt="">
-      <strong>平台接入</strong><br>
-      GitHub Check 与 Gitee 中文 PR 评论，共用审查核心。
+      <strong>Platform integration</strong><br>
+      GitHub Check and Gitee Chinese PR comments share the same review core.
     </td>
   </tr>
 </table>
 
-## 快速体验
+## Quick Start
 
-需要 Git、Node.js **22.22.2** 和 npm。先从仓库运行本地扫描，无需数据库、平台账号或 AI 密钥：
+Requires Git, Node.js **22.22.2**, and npm. Start with a local scan from the repository; no database, platform account, or AI key is required:
 
 ```bash
 git clone --branch github https://github.com/ACatNight/evidence-review-bot.git
@@ -73,26 +73,26 @@ npm ci
 npm run review -- scan --repo ../my-project --head WORKTREE
 ```
 
-将 `../my-project` 替换为已有提交的目标 Git 仓库路径；路径含空格时加双引号。命令读取该仓库工作区相对 `HEAD` 的变化，输出中文报告。
+Replace `../my-project` with the path to an existing Git repository with commits; add double quotes if the path contains spaces. The command reads changes in that repository's worktree relative to `HEAD` and outputs a Chinese report.
 
-也可从 Gitee 获取相同代码，将上面的克隆命令替换为：
+You can also get the same code from Gitee by replacing the clone command above with:
 
 ```bash
 git clone --branch gitee https://gitee.com/mournic/evidence-review-bot.git
 ```
 
-只想预览平台报告格式时，运行以下命令：
+To preview only the platform report format, run:
 
 ```bash
 npm run demo:report -- github
 npm run demo:report -- gitee
 ```
 
-这两个命令生成**离线合成报告**，展示候选、覆盖率与未检查范围；不扫描真实仓库，不能用来判断检测准确率。自动审查 PR 请按[接入步骤](#接入真实-pr)配置。
+These commands generate **offline synthetic reports** showing candidates, coverage, and unchecked scope; they do not scan a real repository and cannot be used to judge detection accuracy. To automatically review PRs, configure according to the [integration steps](#integrating-with-real-prs).
 
-## 本地审查
+## Local Review
 
-本地扫描需要 Git，无需数据库、平台账号或 AI 密钥。安装依赖后，在本工具目录运行；用 `--repo` 指定你自己的项目：
+Local scanning requires Git; no database, platform account, or AI key is required. After installing dependencies, run it in this tool's directory; use `--repo` to specify your own project:
 
 ```bash
 npm run review -- scan --repo ../my-project --staged
@@ -100,123 +100,123 @@ npm run review -- scan --repo ../my-project --head WORKTREE
 npm run review -- scan --repo ../my-project --base origin/main --head HEAD
 ```
 
-| 使用场景 | 选项 | 实际读取内容 |
+| Use case | Option | What is actually read |
 | --- | --- | --- |
-| 提交前检查 | `--staged` | 暂存区相对 `HEAD` 的变化；之后的未暂存修改不参与 |
-| 开发中检查 | `--head WORKTREE` | 工作区相对 `HEAD` 的变化；只含已跟踪或已暂存文件 |
-| 分支比较 | `--base origin/main --head HEAD` | 从两个提交的 merge-base 到目标提交的变化 |
+| Pre-commit check | `--staged` | Changes in the staging area relative to `HEAD`; subsequent unstaged modifications are not included |
+| In-development check | `--head WORKTREE` | Changes in the worktree relative to `HEAD`; only tracked or staged files |
+| Branch comparison | `--base origin/main --head HEAD` | Changes from the merge-base of the two commits to the target commit |
 
-未跟踪文件需先 `git add`。省略 `--repo` 时检查当前目录；省略所有范围选项时比较 `HEAD~1` 和 `HEAD`。首次提交之后可用 `--staged` 或 `--head WORKTREE`；尚无提交的空仓库需先创建初始提交。本地扫描只处理新增和修改文件，不处理删除文件。
+Untracked files must be `git add`ed first. If `--repo` is omitted, the current directory is checked; if all range options are omitted, `HEAD~1` and `HEAD` are compared. After the first commit, use `--staged` or `--head WORKTREE`; an empty repository with no commits requires an initial commit first. Local scanning only handles added and modified files, not deleted files.
 
-文本报告默认中文，用 `--lang en` 切换英文。导出 JSON 报告用于其他工具或 CI：
+Text reports default to Chinese; use `--lang en` to switch to English. Export a JSON report for other tools or CI:
 
 ```bash
 npm run --silent review -- scan --repo ../my-project --staged --format json --output reports/review.json
 ```
 
-`--output` 相对**运行命令的目录**，会自动创建父目录；已有文件默认拒绝覆盖，确需替换时加 `--force`。省略 `--output` 时报告写入标准输出。使用 `npm run --silent review` 可避免 npm 提示混入 JSON，构建错误和运行诊断写入标准错误。重复扫描可先运行 `npm run build`，再直接调用 `node dist/src/entrypoints/cli.js scan ...`，省去每次构建。
+`--output` is relative to the directory where the command is run, and parent directories are created automatically; existing files are refused by default, add `--force` to replace them. If `--output` is omitted, the report is written to stdout. Use `npm run --silent review` to avoid npm notices mixing into JSON; build errors and runtime diagnostics go to stderr. For repeated scans, run `npm run build` first, then call `node dist/src/entrypoints/cli.js scan ...` directly to skip rebuilding each time.
 
-每次最多处理 50 个文件，每个文本文件最多 256 KB，超限范围标记为未完成。此入口仅执行 SEC-001，不调用模型、不启动目标项目的 Lint、构建或测试。扫描期间请避免同时修改工作区或暂存区，以免读取不同时间的内容。
+Each run processes at most 50 files, and each text file at most 256 KB; out-of-limit scopes are marked incomplete. This entry point only executes SEC-001 and does not call models or start the target project's lint, build, or tests. Avoid modifying the worktree or staging area during a scan, to prevent reading content from different points in time.
 
-退出码：`0` 无候选（空范围会标记 `not_run`），`1` 有候选，`2` 参数错误，`3` 覆盖不完整，`4` 执行失败。只有已执行检查的范围可据此判断；返回 `0` 不代表代码安全。npm 包尚未发布，当前使用仓库内的命令入口。
+Exit codes: `0` no candidates (empty ranges are marked `not_run`), `1` candidates found, `2` argument error, `3` incomplete coverage, `4` execution failure. Only scopes where checks actually ran can be judged from these codes; a return of `0` does not mean the code is safe. The npm package has not been published yet; use the command entry in the repository for now.
 
-常见问题：找不到基准分支时先 `git fetch`；CI 中缺少共同历史时使用完整检出（例如 `fetch-depth: 0`）；存在合并冲突时先解决冲突并暂存。`npm run review -- --help` 可查看全部参数。
+FAQ: If the base branch cannot be found, run `git fetch` first; if CI lacks common history, use a full checkout (e.g., `fetch-depth: 0`); if there are merge conflicts, resolve and stage them first. `npm run review -- --help` shows all options.
 
-## 当前能力
+## Current Capabilities
 
-| 能力 | 当前状态 | 边界 |
+| Capability | Current status | Boundary |
 | --- | --- | --- |
-| 本地 Git 扫描 | 已实现 | 提交、暂存区和工作区；文本或协议 JSON；仅 SEC-001 |
-| 审查协议 1.0 | 已实现基础契约 | 候选、证据引用、分项覆盖和未检查原因；用于 JSON 集成 |
-| GitHub PR 自动审查 | 已实现测试仓库链路 | GitHub App Webhook、固定 SHA 快照、Check 汇总 |
-| Gitee PR 自动审查 | 已实现测试仓库链路 | 仓库 WebHook、固定 SHA 快照、中文 PR 评论报告 |
-| 确定性规则 SEC-001 | 已实现 | 仅匹配指定 GitHub Token 与 PEM 格式；不验证凭据有效性 |
-| AI 安全审查 | 可选，默认关闭 | 仅对授权仓库发送尽力脱敏的变更代码；输出是待人工核实的候选 |
-| 审查覆盖率 | 已显示 | 区分已检查、部分完成和未运行；覆盖率不是安全评分或检出率 |
-| 目标项目的 Lint、构建、测试、依赖审计 | 尚未执行 | 本项目 CI 配置了独立质量检查；目标 PR 报告仍标记为未运行 |
-| npm 包、管理界面、Docker Compose、跨平台安装器 | 尚未提供 | 当前从仓库运行；部署脚本面向 Windows 本机试点 |
-| GitLab、反馈、抑制、回放、完整审计 | 规划中 | 当前没有可供用户启用的实现 |
+| Local Git scanning | Implemented | Commits, staging area, and worktree; text or protocol JSON; SEC-001 only |
+| Review protocol 1.0 | Basic contract implemented | Candidates, evidence references, per-item coverage, and reasons for not checking; used for JSON integration |
+| GitHub PR automated review | Test repository path implemented | GitHub App Webhook, fixed SHA snapshot, Check summary |
+| Gitee PR automated review | Test repository path implemented | Repository WebHook, fixed SHA snapshot, Chinese PR comment report |
+| Deterministic rule SEC-001 | Implemented | Only matches specified GitHub Tokens and PEM formats; does not verify credential validity |
+| AI security review | Optional, disabled by default | Sends best-effort redacted changed code only for authorized repositories; output is candidates pending manual verification |
+| Review coverage | Displayed | Distinguishes checked, partially completed, and not run; coverage is not a security score or detection rate |
+| Target project's lint, build, tests, dependency audit | Not executed yet | This project's CI has independent quality checks; target PR reports still mark them as not run |
+| npm package, management UI, Docker Compose, cross-platform installer | Not provided yet | Currently run from the repository; deployment scripts target Windows local pilot |
+| GitLab, feedback, suppression, replay, full audit | Planned | Currently no implementation available for users to enable |
 
-**零条候选不等于代码安全。** 文件读取失败、超出限制、AI 调用失败和未运行的检查会在报告中体现。SEC-001 目前识别 GitHub 经典令牌、fine-grained PAT 和部分 PEM 私钥格式，仅报告涉及本次变更行的候选；其他服务密钥、普通密码和复杂 PEM 变体可能漏报。完整匹配条件见[规则实现](src/rules/secret.ts)。
+**Zero candidates do not mean the code is safe.** File read failures, limit overruns, AI call failures, and checks that did not run are reflected in the report. SEC-001 currently recognizes GitHub classic tokens, fine-grained PATs, and some PEM private key formats, and only reports candidates involving lines changed in this change; other service secrets, ordinary passwords, and complex PEM variants may be missed. See the [rule implementation](src/rules/secret.ts) for complete matching conditions.
 
-## 报告与协议
+## Reports and Protocol
 
-文本报告提供扫描范围、快照标识、候选位置、脱敏摘要和各项检查的覆盖状态。JSON 输出采用 `protocolVersion: "1.0"`，适合接入 CI 或其他工具：
+Text reports provide scan scope, snapshot identifier, candidate locations, redacted summaries, and coverage status of each check. JSON output uses `protocolVersion: "1.0"` and is suitable for CI or other tools:
 
-| 字段 | 内容 |
+| Field | Content |
 | --- | --- |
-| `runId`、`engineVersion`、`ruleSetVersion` | 本次结果标识及引擎、规则版本 |
-| `status` | `passed`、`findings`、`partial` 或 `failed` |
-| `findings` | 规则、严重性、代码位置、解释、修复建议和证据引用 |
-| `evidence` | 代码来源、规则或模型依据及依赖关系 |
-| `coverage`、`skipped`、`checks` | 分项处理范围、未检查原因和检查状态 |
+| `runId`, `engineVersion`, `ruleSetVersion` | Identifiers for this result and engine/rule versions |
+| `status` | `passed`, `findings`, `partial`, or `failed` |
+| `findings` | Rule, severity, code location, explanation, remediation suggestion, and evidence reference |
+| `evidence` | Code source, rule or model basis, and dependencies |
+| `coverage`, `skipped`, `checks` | Per-item processing scope, reasons for not checking, and check status |
 
-消费者应同时检查 `status` 和分项覆盖。空变更时，整体状态可以是 `passed`，而 SEC-001 为 `not_run`；`partial` 状态下也可能包含已发现的候选。`confidence: "deterministic"` 表示可复现的规则匹配，凭据有效性仍需人工核实。
+Consumers should check both `status` and per-item coverage. For an empty change, the overall status may be `passed` while SEC-001 is `not_run`; a `partial` status may also contain discovered candidates. `confidence: "deterministic"` indicates a reproducible rule match; credential validity still requires manual verification.
 
-可用 `npm run demo:protocol` 查看合成 JSON 示例。字段定义见[协议类型](src/protocol/types.ts)，本地实测导出方式见[本地审查](#本地审查)。
+Use `npm run demo:protocol` to view a synthetic JSON example. See [protocol types](src/protocol/types.ts) for field definitions, and [Local Review](#local-review) for local export examples.
 
-协议入口对请求和结果执行运行时校验：拒绝未知字段、缺失字段、无效枚举、非整数行号及矛盾的完成状态；证据引用必须存在且无循环。`parseReviewResult` 解析外部 JSON，`validateReviewRequest` 和 `validateReviewResult` 可直接校验未知数据，校验通过后提供 TypeScript 类型收窄。自定义元数据应保存在协议对象之外；当前 1.0 格式不接受额外字段。
+Protocol entry points perform runtime validation on requests and results: unknown fields, missing fields, invalid enums, non-integer line numbers, and contradictory completion states are rejected; evidence references must exist and be acyclic. `parseReviewResult` parses external JSON, `validateReviewRequest` and `validateReviewResult` can directly validate unknown data, and after validation they provide TypeScript type narrowing. Custom metadata should be stored outside protocol objects; the current 1.0 format does not accept additional fields.
 
-## 工作方式
+## How It Works
 
 ```mermaid
 flowchart LR
-    A[GitHub App / Gitee WebHook] --> B[平台适配器]
-    B --> C[固定 SHA 的 PR 快照]
-    C --> D[审查引擎]
-    D --> E[确定性规则]
-    D --> F[可选 AI 分析]
-    E --> G[候选、证据与覆盖状态]
+    A[GitHub App / Gitee WebHook] --> B[Platform adapter]
+    B --> C[PR snapshot at fixed SHA]
+    C --> D[Review engine]
+    D --> E[Deterministic rules]
+    D --> F[Optional AI analysis]
+    E --> G[Candidates, evidence, and coverage status]
     F --> G
-    G --> H[GitHub Check / Gitee 中文评论]
+    G --> H[GitHub Check / Gitee Chinese comment]
 ```
 
-平台接入、任务处理和报告发布分别实现；领域契约与覆盖计算位于 `src/domain/`，规则位于 `src/rules/`。报告绑定具体提交，并在发布前核对 PR 状态，避免把旧快照的结果误当成当前结果。
+Platform integration, task processing, and report publishing are implemented separately; domain contracts and coverage calculation are in `src/domain/`, and rules are in `src/rules/`. Reports are bound to a specific commit, and PR status is verified before publishing to avoid mistaking results from an old snapshot for current results.
 
-## 接入真实 PR
+## Integrating with Real PRs
 
-当前可操作的部署路径是 **Windows 本机试点**。需要 PostgreSQL、Node.js、可供平台访问的 HTTPS Webhook 地址，以及所选平台的授权资料。首次配置后，脚本可构建、迁移并启动 API 与 Worker；它不会代建平台应用、数据库或公网入口。Docker Compose、跨平台安装器和管理界面尚未提供。
+The currently operable deployment path is a **Windows local pilot**. It requires PostgreSQL, Node.js, an HTTPS Webhook address accessible to the platform, and authorization materials for the chosen platform. After initial configuration, the scripts can build, migrate, and start the API and Worker; they do not create platform apps, databases, or public ingress on your behalf. Docker Compose, cross-platform installers, and the management UI are not yet provided.
 
-准备以下资料，并将密钥文件保存在仓库外：
+Prepare the following materials and keep secret files outside the repository:
 
-| 配置 | 需要填写 |
+| Configuration | What to fill in |
 | --- | --- |
-| 数据库 | 已创建的 PostgreSQL 数据库连接地址，以及单独保存的密码文件 |
-| GitHub App | App ID、私钥文件、与平台一致的 Webhook Secret 文件 |
-| Review HMAC | 至少 32 字节随机密钥的十六进制文件内容，启动时保持不变 |
-| 公网入口 | HTTPS 地址；使用 ngrok 时另填客户端路径、固定域名和令牌文件 |
-| Gitee（可选） | 私人令牌文件、仓库所有者与名称、数字 ID、Webhook 密钥文件 |
+| Database | Connection URL for a created PostgreSQL database, and a separately stored password file |
+| GitHub App | App ID, private key file, Webhook Secret file consistent with the platform |
+| Review HMAC | Hex file content of at least 32 random bytes; keep unchanged at startup |
+| Public ingress | HTTPS address; when using ngrok, also fill in client path, fixed domain, and token file |
+| Gitee (optional) | Personal token file, repository owner and name, numeric ID, Webhook secret file |
 
-在仓库根目录运行配置向导，再启动服务：
+Run the configuration wizard in the repository root, then start the services:
 
-Windows 用户也可双击仓库根目录的 **`review-bot.cmd`**，通过菜单完成配置、启动、状态检查和停止。菜单启动时会安装缺失的依赖、构建项目、迁移数据库并启动服务；首次使用请选择「1. Configure」，填写资料后选择「2. Start」。配置与密钥保存在仓库外；Webhook Secret 和 Review HMAC 文件路径留空时自动生成 DPAPI 文件，仅当前 Windows 用户可解密。GitHub App 私钥、数据库密码、Gitee 令牌和公网入口仍需提前准备。
+Windows users can also double-click **`review-bot.cmd`** in the repository root to configure, start, check status, and stop via menu. The menu start installs missing dependencies, builds the project, migrates the database, and starts services; for first use, select "1. Configure", fill in the materials, then select "2. Start". Configuration and secrets are stored outside the repository; if the Webhook Secret and Review HMAC file paths are left blank, DPAPI files are generated automatically and can only be decrypted by the current Windows user. The GitHub App private key, database password, Gitee token, and public ingress still need to be prepared in advance.
 
 ```powershell
 powershell -NoProfile -File .\scripts\configure-windows.ps1
 powershell -NoProfile -File .\scripts\start-windows.ps1
 ```
 
-配置保存在仓库外，仅记录密钥路径。需要更改保存目录时，先设置 `EVIDENCE_REVIEW_BOT_HOME`。停止服务使用 `powershell -NoProfile -File .\scripts\stop-windows.ps1`。
+Configuration is stored outside the repository and only records secret paths. To change the save directory, set `EVIDENCE_REVIEW_BOT_HOME` first. Stop services with `powershell -NoProfile -File .\scripts\stop-windows.ps1`.
 
-自动生成的 Webhook Secret 需要填入平台。菜单选择 **5 → github 或 gitee**，即可将配置中的密钥复制到剪贴板，再粘贴到平台 Webhook Secret 输入框。也可在本机 PowerShell 手动复制（不要粘贴到聊天或 Issue）：
+The auto-generated Webhook Secret needs to be filled into the platform. In the menu, select **5 → github or gitee** to copy the configured secret to the clipboard, then paste it into the platform Webhook Secret input. You can also manually copy it in local PowerShell (do not paste it into chat or Issues):
 
 ```powershell
 . .\scripts\local-common.ps1
 Read-ReviewBotSecret (Join-Path (Get-ReviewBotHome) 'github-webhook-secret.dpapi') | Set-Clipboard
-# Gitee 使用 gitee-webhook-secret.dpapi；如已填写自有密钥路径，请读取该文件。
+# For Gitee use gitee-webhook-secret.dpapi; if you filled in your own secret path, read that file.
 ```
 
-复制后需要确保平台上的密钥与本机一致。状态检查会显示受管进程、API/数据库连通性和日志位置，但不能证明平台已投递事件或审查已完成。首次验收顺序：**服务健康 → 平台投递成功 → Worker 完成 → PR 出现报告**。Gitee 报告在 PR 评论区，GitHub 报告目前在 PR 的 Checks 区；GitHub App 权限无需增加评论写权限。报告开头会显示结论、候选数量和下一步建议，部分完成时会明确提示未检查范围。
+After copying, ensure the platform secret matches the local one. Status check shows managed processes, API/database connectivity, and log locations, but cannot prove that the platform has delivered events or that review has completed. First acceptance order: **service healthy → platform delivery succeeded → Worker completed → report appears in PR**. Gitee reports are in the PR comment area; GitHub reports are currently in the PR Checks area; GitHub App permissions do not need comment write permission. The beginning of the report shows the conclusion, candidate count, and next-step suggestions; when partial, it clearly indicates unchecked scope.
 
-GitHub App 需安装到目标仓库，仓库权限设置为 `Contents: Read-only`、`Pull requests: Read-only`、`Checks: Read and write`，订阅 `Pull request` 事件，回调地址填写 `https://你的域名/webhooks/github`。
+The GitHub App must be installed on the target repository, with repository permissions set to `Contents: Read-only`, `Pull requests: Read-only`, `Checks: Read and write`, subscribed to `Pull request` events, and callback URL set to `https://your-domain/webhooks/github`.
 
-Gitee 在目标仓库「管理 → WebHooks」订阅 Pull Request，地址填写 `https://你的域名/webhooks/gitee`，优先选择签名密钥方式；私人令牌需能读取仓库和发布 PR 评论。当前启动脚本和 Worker 仍要求 GitHub App 配置，**仅接 Gitee 的部署尚不能独立完成**。
+For Gitee, in the target repository go to "Manage → WebHooks" and subscribe to Pull Request, set the URL to `https://your-domain/webhooks/gitee`, and prefer the signature secret method; the personal token must be able to read the repository and publish PR comments. The current startup script and Worker still require GitHub App configuration, **deployments with only Gitee cannot yet be completed independently**.
 
-启动后检查 `/healthz`，再创建测试 PR，依次确认平台投递记录、任务执行和报告发布。本机及公网入口需要持续运行，关机后自动审查停止。
+After startup, check `/healthz`, then create a test PR and confirm the platform delivery record, task execution, and report publishing in order. The local machine and public ingress need to keep running; automatic review stops after shutdown.
 
-AI 审查可在配置向导中单独开启，需要模型服务、密钥文件和允许传输代码的仓库清单。代码仅做尽力脱敏，启用前应确认允许发送到所选服务；模型输出仍需人工核实。
+AI review can be enabled separately in the configuration wizard; it requires a model service, secret file, and a list of repositories allowed to transmit code. Code is redacted on a best-effort basis; before enabling, confirm that sending to the chosen service is allowed; model output still requires manual verification.
 
-## 开发与验证
+## Development and Verification
 
 ```bash
 npm ci
@@ -225,20 +225,20 @@ npm run check
 npm test
 ```
 
-一次性执行本地质量门禁可使用 `npm run verify`，它依次运行格式检查、Lint、类型检查和测试。依赖漏洞检查使用 `npm run audit`，只读取锁文件，不安装或执行项目脚本。
+To run local quality gates in one go, use `npm run verify`, which runs format check, lint, type check, and tests in sequence. Dependency vulnerability check uses `npm run audit`, reads only the lockfile, and does not install or execute project scripts.
 
-推荐的开发顺序是：先运行 `npm ci`，修改后运行 `npm run format`，提交前运行 `npm run verify` 和 `npm run audit`。测试默认串行执行，避免共享数据库和临时仓库之间互相影响；没有设置 `TEST_DATABASE_URL` 时，数据库集成测试会跳过。
+The recommended development order is: run `npm ci` first, run `npm run format` after changes, and run `npm run verify` and `npm run audit` before committing. Tests run serially by default to avoid interference between shared databases and temporary repositories; database integration tests are skipped when `TEST_DATABASE_URL` is not set.
 
-`npm test` 会构建项目并运行测试；数据库集成测试需设置 `TEST_DATABASE_URL`，指向名为 `evidence_review_bot_test` 的专用 PostgreSQL 数据库。测试会清理该库的测试数据，请勿使用业务数据库。本仓库的 GitHub Actions 还运行 npm 依赖审计和 CodeQL。这些是**项目自身的质量检查**，不是对接入仓库的 PR 执行的检查。
+`npm test` builds the project and runs tests; database integration tests require `TEST_DATABASE_URL` pointing to a dedicated PostgreSQL database named `evidence_review_bot_test`. Tests clean test data in that database; do not use a business database. This repository's GitHub Actions also runs npm dependency audit and CodeQL. These are **quality checks for the project itself**, not checks executed on PRs of integrated repositories.
 
-## 参与项目
+## Contributing
 
-欢迎通过 Issue 提供可复现的错误、部署问题和测试仓库反馈。提交代码前请运行上面的本地检查；涉及检测规则的改动应同时说明正例、反例、误报边界和覆盖变化。安全问题请避免在公开 Issue 中粘贴真实凭据或私有代码。
+Welcome to provide reproducible bugs, deployment issues, and test repository feedback via Issues. Before submitting code, run the local checks above; changes involving detection rules should also explain positive examples, negative examples, false-positive boundaries, and coverage changes. For security issues, avoid pasting real credentials or private code in public Issues.
 
-提交信息使用 Conventional Commits，例如 `feat: 增加规则`、`fix: 修复快照读取`、`chore: 更新质量门禁`。涉及报告协议、平台适配器或规则的改动，应同时更新对应测试和 README 的能力边界。
+Use Conventional Commits for commit messages, e.g., `feat: add rule`, `fix: fix snapshot reading`, `chore: update quality gates`. Changes involving report protocol, platform adapters, or rules should update corresponding tests and README capability boundaries.
 
-## 许可证
+## License
 
-本项目采用 [Apache License 2.0](LICENSE)。
+This project is licensed under the [Apache License 2.0](LICENSE).
 
-README 图标来自 [Lucide](https://lucide.dev/)，徽章由 [Shields.io](https://shields.io/) 与 GitHub Actions 提供，技术标识来自 [Simple Icons](https://simpleicons.org/)。图标来源、改动和许可证见[资源说明](docs/assets/README.md)。
+README icons come from [Lucide](https://lucide.dev/), badges are provided by [Shields.io](https://shields.io/) and GitHub Actions, and technology logos come from [Simple Icons](https://simpleicons.org/). See [asset notes](docs/assets/README.md) for icon sources, modifications, and licenses.
